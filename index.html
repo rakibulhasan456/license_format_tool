@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html data-bs-theme="light" lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+    <title>license-format</title>
+    <link rel="stylesheet" href="assets/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/design.css">
+</head>
+
+<body><!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>License Format Tool</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+  <h1>License Format Tool</h1>
+
+  <textarea id="inputText" placeholder="Paste your TXT data here..."></textarea>
+
+  <button onclick="generateCSV()">Download CSV</button>
+</div>
+
+<script>
+function generateCSV() {
+    const text = document.getElementById("inputText").value.trim();
+    if (!text) {
+        alert("Please paste your data first!");
+        return;
+    }
+
+    const lines = text.split("\n");
+    const rows = [];
+    let ID = "", Name = "", License = "";
+
+    lines.forEach(line => {
+        line = line.trim();
+
+        if (line.startsWith("ID:")) {
+            ID = line.replace("ID:", "").trim();
+        }
+        if (line.startsWith("Name:")) {
+            Name = line.replace("Name:", "").trim();
+        }
+        if (line.startsWith("License:")) {
+            License = line.replace("License:", "").trim();
+        }
+        if (line.startsWith("------------------------")) {
+            if (ID && Name && License) {
+                rows.push([ID, Name, License]);
+            }
+            ID = "";
+            Name = "";
+            License = "";
+        }
+    });
+
+    let csvContent = "ID,Name,License\n";
+
+    rows.forEach(r => {
+        csvContent += `${r[0]},${r[1]},${r[2]}\n`;
+    });
+
+    const blob = new Blob([csvContent], { type: "text/csv" });
+    const url = URL.createObjectURL(blob);
+
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "character_license_export.csv";
+    a.click();
+    URL.revokeObjectURL(url);
+}
+</script>
+
+</body>
+</html>
+
+    <script src="assets/bootstrap/js/bootstrap.min.js"></script>
+</body>
+
+</html>
